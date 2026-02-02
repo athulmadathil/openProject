@@ -1,0 +1,26 @@
+name: Deploy OpenProject
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull OpenProject Image
+        run: docker pull openproject/community:latest
+
+      - name: Remove Old Container
+        run: docker rm -f openproject || true
+
+      - name: Run OpenProject
+        run: |
+          docker run -d \
+            -p 8080:80 \
+            --name openproject \
+            -e OPENPROJECT_SECRET_KEY_BASE=supersecret \
+            openproject/community:latest
