@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Pull OpenProject Image
-        run: docker pull openproject/community:latest
+        run: docker pull openproject/openproject:latest
 
       - name: Remove Old Container
         run: docker rm -f openproject || true
@@ -23,4 +23,4 @@ jobs:
             -p 8080:80 \
             --name openproject \
             -e OPENPROJECT_SECRET_KEY_BASE=supersecret \
-            openproject/community:latest
+            openproject/openproject:latest
