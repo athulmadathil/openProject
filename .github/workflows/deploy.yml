@@ -23,4 +23,6 @@ jobs:
             -p 8080:80 \
             --name openproject \
             -e OPENPROJECT_SECRET_KEY_BASE=supersecret \
+            -e OPENPROJECT_HTTPS=false \
             openproject/openproject:13
+
